@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="geometricPrecision">
+  <title>Color Vision Field Guide</title>
+  <rect width="16" height="16" rx="3" fill="#1C1A17"/>
+  <circle cx="3.3" cy="3.3" r="2.6" fill="#E86A3A"/>
+  <circle cx="8" cy="8" r="2.6" fill="#12A071"/>
+  <circle cx="12.7" cy="12.7" r="2.6" fill="#E86A3A"/>
+</svg>
