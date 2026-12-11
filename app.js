@@ -1,8 +1,25 @@
 const tabs=[...document.querySelectorAll('[role="tab"]')],sections=[...document.querySelectorAll('[role="tabpanel"]')];
-function show(id,scroll=true){if(!sections.some(s=>s.id===id))return;if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!sections.find(s=>s.id===id).classList.contains('active')){document.startViewTransition(()=>applyShow(id,scroll));return}applyShow(id,scroll)}
-function applyShow(id,scroll=false){tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.target===id)));sections.forEach(s=>s.classList.toggle('active',s.id===id));history.replaceState(null,'','#'+id);if(scroll)document.querySelector('.nav').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});}
-tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t.dataset.target));t.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];n.focus();show(n.dataset.target,false)}})});function openHash(scroll){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const el=document.getElementById(id);const sec=el?.matches('[role="tabpanel"]')?el:el?.closest('[role="tabpanel"]');if(!sec)return;show(sec.id,scroll&&el===sec);if(el!==sec)requestAnimationFrame(()=>el.scrollIntoView({block:'start'}));}
-openHash(false);addEventListener('hashchange',()=>openHash(true));
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),nav=document.querySelector('.nav'),header=document.querySelector('header');
+// Measure from a plain, non-sticky marker: a stuck bar reports a different place each time.
+function toChapterTop(){const gap=parseFloat(getComputedStyle(nav).marginTop);scrollTo({top:Math.round(document.getElementById('chapter-top').getBoundingClientRect().top+scrollY+gap-header.offsetHeight+1),behavior:'instant'})}
+function show(id,scroll=true,target=null){
+  const next=sections.find(s=>s.id===id);if(!next)return;
+  const apply=()=>{
+    tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.target===id)));
+    sections.forEach(s=>s.classList.toggle('active',s===next));
+    history.replaceState(null,'','#'+id);
+    const pill=tabs.find(t=>t.dataset.target===id);
+    nav.scrollTo({left:pill.offsetLeft-(nav.clientWidth-pill.offsetWidth)/2,behavior:'instant'});
+    if(target)target.scrollIntoView({block:'start',behavior:'instant'});else if(scroll)toChapterTop();
+  };
+  if(document.startViewTransition&&!calm.matches&&!next.classList.contains('active')){const t=document.startViewTransition(apply);t.ready.catch(()=>{});t.finished.catch(()=>{})}else apply();
+}
+tabs.forEach((t,i)=>{t.addEventListener('click',()=>show(t.dataset.target));t.addEventListener('keydown',e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];n.focus();show(n.dataset.target,false)}})});function openId(id){const el=document.getElementById(id),sec=el?.closest('[role="tabpanel"]');if(!sec)return null;show(sec.id,true,el===sec?null:el);return sec}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const sec=openId(a.hash.slice(1));if(sec){e.preventDefault();sec.tabIndex=-1;sec.focus({preventScroll:true})}}));
+const openHash=()=>openId(decodeURIComponent(location.hash.slice(1)));
+openHash();addEventListener('hashchange',openHash);
+// Web fonts change the hero height, so settle a deep link once everything has loaded.
+if(location.hash)addEventListener('load',()=>document.fonts.ready.then(openHash),{once:true});
 document.getElementById('reveal').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));e.currentTarget.textContent=on?'Hide 74':'Reveal 74';document.querySelector('.plate-interactive').classList.toggle('revealed',on)});
 const colors=['#cb5f51','#d4834b','#d3ad56','#adbb65','#7fac86','#6594ab','#767ab0'];let order=[3,0,5,1,6,2,4],selected=-1;const tray=document.getElementById('hue-tray'),status=document.getElementById('hue-status');function draw(){tray.replaceChildren();order.forEach((n,i)=>{const b=document.createElement('button');b.type='button';b.className='hue-tile';b.style.background=colors[n];b.setAttribute('aria-label',`Tile ${i+1}, intended sequence position ${n+1}`);b.setAttribute('aria-pressed',String(selected===i));b.onclick=()=>{if(selected===-1){selected=i;status.textContent='Choose another tile to swap.'}else if(selected===i){selected=-1;status.textContent='Selection cleared.'}else{[order[i],order[selected]]=[order[selected],order[i]];selected=-1;status.textContent=order.every((v,j)=>v===j)?'Sequence complete. This is a puzzle, not a vision test.':'Swapped. Look for a gradual transition.'}draw()};tray.append(b)})}draw();document.getElementById('shuffle').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}selected=-1;status.textContent='Shuffled.';draw()};
 function match(){const x=+document.getElementById('mix').value,b=+document.getElementById('light').value;document.getElementById('mixture').style.background=`rgb(${Math.round(60+x*1.7)},${Math.round(205-x*.95)},18)`;document.getElementById('reference').style.background=`rgb(${Math.round(205*b/75)},${Math.round(176*b/75)},${Math.round(26*b/75)})`;}['mix','light'].forEach(id=>document.getElementById(id).addEventListener('input',match));match();
