@@ -141,7 +141,7 @@ p:last-child { margin-bottom: 0; }
 .section:focus { outline: none; }
 @keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .section > p { max-width: 70ch; }
-.section::before { content: attr(data-n); position: absolute; z-index: -1; top: 60px; right: calc(-1 * (max(0px, (100vw - 1300px) / 2) + var(--pad)) - .12em); font: 800 220px/1 var(--display); letter-spacing: -.05em; color: var(--jade); opacity: .12; pointer-events: none; }
+.section::before { content: attr(data-n); position: absolute; z-index: -1; top: 60px; right: calc(-1 * (max(0px, (100vw - 1300px) / 2) + var(--pad)) + .08em); font: 800 220px/1 var(--display); letter-spacing: -.05em; color: var(--jade); opacity: .12; pointer-events: none; }
 .section > .eyebrow::before { content: ""; display: inline-block; width: 30px; height: 22px; margin-right: 9px; vertical-align: -7px; background: var(--dots) no-repeat; background-size: 30px 22px; }
 
 /* Cards and grids */
@@ -343,8 +343,12 @@ footer .foot-brand { font: 800 22px/1.1 var(--display); }
   .atlas-visual { grid-template-columns: 1fr; }
   .lineage { grid-template-columns: 1fr; }
   .lineage > span { transform: rotate(90deg); justify-self: center; }
+  /* Stacked rows: the claim reads as its own heading, so the column header is for screen readers only. */
+  .ledger { position: relative; }
   .ledger > div { grid-template-columns: 1fr; }
-  .ledger b:first-child, .ledger span:first-child { border-right: 0; border-bottom: 1px solid var(--line); }
+  .ledger > div:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ledger span:first-child { border-right: 0; padding-bottom: 0; font-weight: 700; }
+  .ledger span:last-child { padding-top: .3rem; }
   .glossary { grid-template-columns: 1fr; }
   .diagram { grid-template-columns: 1fr; }
 }
