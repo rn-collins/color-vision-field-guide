@@ -6,6 +6,8 @@ Run `npm install && npm run dev`; build with `npm run build`. The static `dist/`
 
 ## Image provenance
 
+The three Wikimedia Commons files are self-hosted, unmodified, in `public/images/` (Dec 11, 2026). The Farnsworth-Munsell photo and Rayleigh diagram are Wikimedia's own 1280 px renders of the originals.
+
 - Historic Ishihara plate 9 (reads 74), Shinobu Ishihara, public domain via Wikimedia Commons, unmodified; a teaching image, not a clinical exam plate.
 - Farnsworth-Munsell test photograph, Gabriela P., CC BY 4.0 via Wikimedia Commons, unmodified except browser sizing.
 - Rayleigh-match anomaloscope diagram, Curran919, CC BY-SA 4.0 via Wikimedia Commons, unmodified except browser sizing.
