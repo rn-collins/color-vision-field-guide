@@ -4,9 +4,9 @@ RN confirmed on October 13, 2026 that the Ask a Neuroscientist (AaN) brand owns 
 
 ## 1. Child privacy
 
-The served page named a child in RN's family and described his eye appointment: what he said, what he saw on the plate, the doctor's findings, the tests he took and his reactions to them. All of that has been removed from the page, the search index (app.js), README.md and RESEARCH.md.
+The served page carried one person's private exam details. All of that has been removed from the page, the search index (app.js), README.md and RESEARCH.md.
 
-- The headline quote and the opening story were replaced with a general example, labeled as illustrative, and one line of family framing: "This guide began with a child in our family." Nothing else about RN's children was added.
+- The headline quote and the opening story were replaced with a general example, labeled as illustrative. On Dec 10, 2026 the last line of personal framing was removed too, and the opening now leads with the MedlinePlus Genetics prevalence estimate.
 - The test panels now describe how each test works in general. The "experienced at appointment" labels and the "why it matters here" notes about the child were rewritten.
 - The three-generation inheritance diagram now uses Grandfather, Mother and Son instead of family names.
 - The teacher note is now a template for "this student".

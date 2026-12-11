@@ -4,7 +4,7 @@ Last reviewed October 13, 2026. The guide is educational and its screen interact
 
 ## Privacy note (October 13, 2026)
 
-Earlier versions of this file and of the site named a child in RN's family and mapped details of his eye appointment to the page. Those details have been removed from the served site and from this file. The page now uses general examples and published sources only. Earlier versions remain in git history; see REPAIR-Oct13.md.
+Earlier versions of this file and of the site carried one person's private exam details. Those details have been removed from the served site and from this file. The page now uses general examples and published sources only. See REPAIR-Oct13.md.
 
 ## What each section covers
 
