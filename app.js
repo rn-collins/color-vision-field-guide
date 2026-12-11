@@ -2,7 +2,15 @@ const tabs=[...document.querySelectorAll('[role="tab"]')],sections=[...document.
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),nav=document.querySelector('.nav'),header=document.querySelector('header');
 // Measure from a plain, non-sticky marker: a stuck bar reports a different place each time.
 function toChapterTop(){const gap=parseFloat(getComputedStyle(nav).marginTop);scrollTo({top:Math.round(document.getElementById('chapter-top').getBoundingClientRect().top+scrollY+gap-header.offsetHeight+1),behavior:'instant'})}
-function show(id,scroll=true,target=null){
+// A key, wheel or fling scroll still in progress would carry the page past the landing spot.
+// Locking the root for 300 ms outlasts it; the gutter keeps the page from shifting sideways.
+let landing=0;
+function land(go){
+  const root=document.documentElement,mine=++landing;
+  root.style.scrollbarGutter='stable';root.style.overflowY='hidden';go();
+  setTimeout(()=>{if(mine!==landing)return;go();root.style.overflowY='';root.style.scrollbarGutter=''},300);
+}
+export function show(id,scroll=true,target=null){
   const next=sections.find(s=>s.id===id);if(!next)return;
   const apply=()=>{
     tabs.forEach(t=>t.setAttribute('aria-selected',String(t.dataset.target===id)));
@@ -10,7 +18,7 @@ function show(id,scroll=true,target=null){
     history.replaceState(null,'','#'+id);
     const pill=tabs.find(t=>t.dataset.target===id);
     nav.scrollTo({left:pill.offsetLeft-(nav.clientWidth-pill.offsetWidth)/2,behavior:'instant'});
-    if(target)target.scrollIntoView({block:'start',behavior:'instant'});else if(scroll)toChapterTop();
+    if(target)land(()=>target.scrollIntoView({block:'start',behavior:'instant'}));else if(scroll)land(toChapterTop);
   };
   if(document.startViewTransition&&!calm.matches&&!next.classList.contains('active')){const t=document.startViewTransition(apply);t.ready.catch(()=>{});t.finished.catch(()=>{})}else apply();
 }
