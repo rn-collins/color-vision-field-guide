@@ -1,5 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
-  <title id="title">RN Selected Work</title>
-  <rect width="512" height="512" rx="46" fill="#f3efe4"/>
-  <text x="246" y="382" fill="#17251d" font-family="Arial, Helvetica, sans-serif" font-size="338" font-weight="900" letter-spacing="-30" text-anchor="middle">RN</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Color Vision Field Guide</title>
+  <rect width="64" height="64" rx="14" fill="#1C1A17"/>
+  <circle cx="32" cy="32" r="9.5" fill="#12A071"/>
+  <circle cx="32" cy="13" r="8.5" fill="#E86A3A"/>
+  <circle cx="48.5" cy="22.5" r="8.5" fill="#F6B07A"/>
+  <circle cx="48.5" cy="41.5" r="8.5" fill="#E86A3A"/>
+  <circle cx="32" cy="51" r="8.5" fill="#F6B07A"/>
+  <circle cx="15.5" cy="41.5" r="8.5" fill="#E86A3A"/>
+  <circle cx="15.5" cy="22.5" r="8.5" fill="#F6B07A"/>
 </svg>
