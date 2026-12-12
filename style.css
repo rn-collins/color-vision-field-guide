@@ -222,6 +222,15 @@ button[aria-pressed=true]:not(.nav button):not(.hue-tile):not(.test-picker butto
 .question-link:hover { filter: brightness(1.08); }
 .limits-note { scroll-margin-top: 140px; }
 
+/* Next chapter */
+.next-chapter { display: flex; flex-direction: column; gap: 6px; margin-top: 48px; padding: 24px clamp(20px, 3vw, 34px); border: 2px solid var(--ink); border-radius: 22px; background: var(--card); color: var(--ink); text-decoration: none; }
+.next-label { font: 500 13px/1.4 var(--mono); color: var(--muted); }
+.next-name { font: 800 clamp(28px, 3.6vw, 46px)/1.08 var(--display); letter-spacing: -.02em; }
+.next-name .n { color: var(--coral-deep); }
+.next-chapter:hover { background: var(--ink); color: #fff; }
+.next-chapter:hover .next-label { color: #fff; }
+.next-chapter:hover .next-name .n { color: var(--apricot); }
+
 /* Liked this? pitch */
 .pitch { position: relative; overflow: hidden; margin: 10px 0 70px; padding: clamp(28px, 5vw, 56px); background: var(--apricot-soft); border-radius: 28px; max-width: 1000px; }
 .pitch-lockup { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
